@@ -3,14 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aeris brings live weather, air quality, world clocks and precious-metal rates into one calm, beautiful dashboard.">
+  <meta name="description" content="Aeris brings live weather, air quality, world clocks and precious-metal rates into one calm, beautiful dashboard. No API keys, no downloads.">
   <meta name="theme-color" content="#f4f1e8">
+  <meta property="og:title" content="Aeris — Your world, beautifully in sync">
+  <meta property="og:description" content="Live weather, air quality, world clocks and gold &amp; silver spot rates in one calm dashboard.">
+  <meta property="og:type" content="website">
   <title>Aeris — Weather, air quality &amp; markets in one calm view</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -54,15 +58,283 @@
     </div>
   </header>
 
-  <main id="main" class="container" style="min-height: 62vh; display: grid; place-items: center; text-align: center; padding-top: 48px;">
-    <div style="max-width: 720px;">
-      <p class="eyebrow eyebrow--plain" style="justify-content: center;">Foundation ready</p>
-      <h1 class="display" style="font-size: clamp(3.2rem, 8vw, 6rem);">Aeris is <em class="accent-warm">taking shape.</em></h1>
-      <p class="section-lead" style="max-width: 520px; margin-inline: auto;">A calmer command centre for weather, air quality, world clocks and precious metals. The live landing page, sign-in flow and dashboard are on their way.</p>
-    </div>
+  <main id="main">
+    <!-- Hero ------------------------------------------------------------- -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="hero-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            Live weather, air quality &amp; metals — no API keys
+          </span>
+          <h1 class="display hero-title" id="hero-title">Your world,<br><em>beautifully</em><br>in sync.</h1>
+          <p class="hero-lead">One calm place for the forecast outside, the air you breathe, the time that moves you and the metals that hold their shine.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="home.html">
+              Open live dashboard
+              <svg class="icon icon--shift" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="signup.html">Create free account</a>
+          </div>
+          <div class="hero-proof" aria-label="Highlights">
+            <span>
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/></svg>
+              No API keys
+            </span>
+            <span>
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/></svg>
+              Auto-refreshing live data
+            </span>
+            <span>
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/></svg>
+              Private by design
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual" role="group" aria-label="Live preview of the Aeris dashboard">
+          <div class="preview-weather">
+            <div class="preview-top">
+              <div class="preview-loc">
+                <span class="preview-loc-icon" aria-hidden="true">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10.4c0 5.2-8 11.6-8 11.6S4 15.6 4 10.4a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.2" r="2.8"/></svg>
+                </span>
+                <div>
+                  <strong data-preview="location">New Delhi</strong>
+                  <span data-preview="region">Delhi, India</span>
+                </div>
+              </div>
+              <span class="live-pill live-pill--glass">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span data-preview="weather-pill-text">Live</span>
+              </span>
+            </div>
+
+            <div class="preview-main">
+              <div>
+                <div class="preview-temp" aria-live="polite">
+                  <span data-preview="temp">—</span><span class="preview-unit">°C</span>
+                </div>
+                <p class="preview-condition" data-preview="condition">Loading live conditions…</p>
+                <p class="preview-range" data-preview="range">Five-day outlook included</p>
+              </div>
+              <div class="preview-wx-icon" data-preview="icon" aria-hidden="true">
+                <span class="skeleton skeleton--dark" style="width: 72px; height: 72px; border-radius: 50%;"></span>
+              </div>
+            </div>
+
+            <div class="preview-stats">
+              <div class="preview-stat">
+                <span class="preview-stat-label">Humidity</span>
+                <span class="preview-stat-value">
+                  <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5S6.5 9.4 6.5 14a5.5 5.5 0 0 0 11 0c0-4.6-5.5-10.5-5.5-10.5Z"/></svg>
+                  <span data-preview="humidity">—</span>
+                </span>
+              </div>
+              <div class="preview-stat">
+                <span class="preview-stat-label">Wind</span>
+                <span class="preview-stat-value">
+                  <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/></svg>
+                  <span data-preview="wind">—</span>
+                </span>
+              </div>
+              <div class="preview-stat">
+                <span class="preview-stat-label">Air quality</span>
+                <span class="preview-stat-value">
+                  <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14Z"/><path d="M5 19c3-5 6-8 10-10"/></svg>
+                  <span data-preview="aqi">—</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-markets" aria-label="Live precious-metal spot prices">
+            <div class="preview-markets-head">
+              <span>Spot metals</span>
+              <span class="live-dot live-dot--warm" aria-hidden="true"></span>
+            </div>
+            <div class="preview-market-row">
+              <span class="metal-orb metal-orb--gold" aria-hidden="true">Au</span>
+              <span class="preview-market-name"><strong>Gold</strong><span>XAU</span></span>
+              <span class="preview-market-value" data-preview="gold">—</span>
+            </div>
+            <div class="preview-market-row">
+              <span class="metal-orb metal-orb--silver" aria-hidden="true">Ag</span>
+              <span class="preview-market-name"><strong>Silver</strong><span>XAG</span></span>
+              <span class="preview-market-value" data-preview="silver">—</span>
+            </div>
+            <p class="preview-market-foot" data-preview="market-note">Live spot · USD / troy oz</p>
+          </div>
+
+          <div class="preview-clock" aria-label="Local time">
+            <span class="preview-card-label">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+              Local time
+            </span>
+            <strong class="preview-clock-time" data-local-time>00:00:00</strong>
+            <span class="preview-clock-date" data-local-date data-date-format="short">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="source-ribbon">
+          <span class="source-ribbon-label"><span class="live-dot" aria-hidden="true"></span> Live data, zero keys</span>
+          <div class="source-names" aria-label="Data sources">
+            <span>Open-Meteo</span>
+            <span>Gold-API</span>
+            <span>ExchangeRate-API</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento features --------------------------------------------------- -->
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <span class="eyebrow">Why Aeris</span>
+          <h2 class="section-title" id="features-title">Everything that matters,<br><em>beautifully</em> in one place.</h2>
+          <p class="section-lead">Four live signals that shape your day — brought together with clarity, warmth and zero clutter.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-weather">
+            <span class="bento-kicker">
+              <span class="kicker-icon">
+                <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+              </span>
+              Weather &amp; forecast
+            </span>
+            <h3 class="bento-title">Dress for the day,<br>not the guess.</h3>
+            <p class="bento-text">Current conditions, feels-like temperature, wind, humidity and a clear five-day outlook for wherever you are.</p>
+            <div class="bento-forecast" data-preview="forecast" aria-live="polite" aria-label="Five-day forecast preview">
+              <span class="skeleton skeleton--dark bf-skeleton"></span>
+              <span class="skeleton skeleton--dark bf-skeleton"></span>
+              <span class="skeleton skeleton--dark bf-skeleton"></span>
+              <span class="skeleton skeleton--dark bf-skeleton"></span>
+              <span class="skeleton skeleton--dark bf-skeleton"></span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-aqi">
+            <span class="bento-kicker">
+              <span class="kicker-icon">
+                <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14Z"/><path d="M5 19c3-5 6-8 10-10"/></svg>
+              </span>
+              Air quality
+            </span>
+            <h3 class="bento-title">Know what you're breathing.</h3>
+            <p class="bento-text">A live US AQI reading with a plain-language category and the pollutant numbers behind it.</p>
+
+            <div class="aqi-preview">
+              <div class="aqi-preview-gauge">
+                <svg viewBox="0 0 180 108" role="img" aria-label="Live air quality index gauge">
+                  <path class="aqi-gauge-track" d="M 18 97 A 72 72 0 0 1 162 97" pathLength="100" fill="none" stroke-width="13" stroke-linecap="round"/>
+                  <path class="aqi-gauge-fill" data-preview="aqi-gauge" d="M 18 97 A 72 72 0 0 1 162 97" pathLength="100" fill="none" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 100"/>
+                </svg>
+                <div class="aqi-preview-number">
+                  <strong data-preview="aqi">—</strong>
+                  <span data-preview="aqi-label">Loading</span>
+                </div>
+              </div>
+              <div class="aqi-mini-list">
+                <div class="aqi-mini-row"><span>PM2.5</span><strong data-preview="pm25">—</strong></div>
+                <div class="aqi-mini-row"><span>PM10</span><strong data-preview="pm10">—</strong></div>
+                <p class="bento-footnote">New Delhi · live US AQI</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-metals">
+            <span class="bento-kicker">
+              <span class="kicker-icon kicker-icon--gold">
+                <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5 7 5h10l3 3.5-8 10.5-8-10.5Z"/><path d="M4 8.5h16M9.5 8.5 12 19M14.5 8.5 12 19"/></svg>
+              </span>
+              Precious metals
+            </span>
+            <h3 class="bento-title">Gold &amp; silver, in real time.</h3>
+            <p class="bento-text">Spot prices in USD per troy ounce, refreshed automatically while you watch — with INR equivalents waiting on the dashboard.</p>
+
+            <div class="bento-metal-grid">
+              <div class="metal-mini metal-mini--gold">
+                <div class="metal-mini-head">
+                  <span class="metal-badge metal-badge--gold" aria-hidden="true">Au</span>
+                  <span class="metal-mini-name"><strong>Gold</strong><span>XAU · Spot</span></span>
+                </div>
+                <div class="metal-mini-price" data-preview="bento-gold">—</div>
+                <div class="metal-mini-sub">USD / troy ounce</div>
+              </div>
+              <div class="metal-mini metal-mini--silver">
+                <div class="metal-mini-head">
+                  <span class="metal-badge metal-badge--silver" aria-hidden="true">Ag</span>
+                  <span class="metal-mini-name"><strong>Silver</strong><span>XAG · Spot</span></span>
+                </div>
+                <div class="metal-mini-price" data-preview="bento-silver">—</div>
+                <div class="metal-mini-sub">USD / troy ounce</div>
+              </div>
+            </div>
+            <a class="link-arrow bento-link" href="home.html#metals">
+              See INR equivalents on the dashboard
+              <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </article>
+
+          <article class="bento-card bento-clock">
+            <span class="bento-kicker">
+              <span class="kicker-icon">
+                <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+              </span>
+              World clock
+            </span>
+            <h3 class="bento-title">Time, ticking in every direction.</h3>
+            <p class="bento-text">Your local time, down to the second — plus a glance at what time it is for the rest of the world.</p>
+
+            <div class="clock-preview">
+              <div class="clock-preview-now">
+                <strong class="clock-preview-time" data-local-time>00:00:00</strong>
+                <span class="clock-preview-zone" data-local-zone>Local time</span>
+              </div>
+              <p class="clock-preview-date" data-local-date>—</p>
+              <div class="clock-preview-world">
+                <div class="world-mini"><span>London</span><strong data-world-time data-timezone="Europe/London">--:--</strong></div>
+                <div class="world-mini"><span>New York</span><strong data-world-time data-timezone="America/New_York">--:--</strong></div>
+                <div class="world-mini"><span>Tokyo</span><strong data-world-time data-timezone="Asia/Tokyo">--:--</strong></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA ------------------------------------------------------ -->
+    <section class="cta-section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-band">
+          <div class="cta-copy">
+            <span class="eyebrow eyebrow--lime">Your day, at a glance</span>
+            <h2 id="cta-title">Ready for a clearer view of your day?</h2>
+            <p>Step into the live dashboard — search any city, set your units, and watch weather, air and markets update around you.</p>
+          </div>
+          <div class="cta-actions">
+            <div class="cta-buttons">
+              <a class="btn btn-lime btn-lg" href="home.html">
+                Open the dashboard
+                <svg class="icon icon--shift" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-outline-light btn-lg" href="signup.html">Create account</a>
+            </div>
+            <span class="cta-note">Free demo · No card · No downloads</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer" data-footer></footer>
+
   <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/landing.js" defer></script>
 </body>
 </html>
