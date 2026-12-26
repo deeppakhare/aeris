@@ -690,6 +690,134 @@
   box-shadow: none;
 }
 
+/* Password strength & rules ---------------------------------------------- */
+.password-strength {
+  --strength-color: var(--muted-2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 1px;
+}
+
+.strength-bars {
+  display: flex;
+  flex: 1;
+  gap: 5px;
+}
+
+.strength-bars span {
+  height: 4px;
+  flex: 1;
+  border-radius: 99px;
+  background: var(--line);
+  transition: background-color 0.25s ease;
+}
+
+.password-strength[data-score="1"] {
+  --strength-color: #cb4a40;
+}
+
+.password-strength[data-score="2"] {
+  --strength-color: #bd7e18;
+}
+
+.password-strength[data-score="3"] {
+  --strength-color: #608f2b;
+}
+
+.password-strength[data-score="4"] {
+  --strength-color: #217a4c;
+}
+
+.password-strength[data-score="1"] .strength-bars span:nth-child(1) {
+  background: var(--strength-color);
+}
+
+.password-strength[data-score="2"] .strength-bars span:nth-child(-n + 2) {
+  background: var(--strength-color);
+}
+
+.password-strength[data-score="3"] .strength-bars span:nth-child(-n + 3) {
+  background: var(--strength-color);
+}
+
+.password-strength[data-score="4"] .strength-bars span:nth-child(-n + 4) {
+  background: var(--strength-color);
+}
+
+.strength-label {
+  min-width: 88px;
+  color: var(--strength-color);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.password-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 1px;
+}
+
+.password-rules li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.69rem;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: color 0.2s ease;
+}
+
+.rule-icon {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  flex: none;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  color: transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.rule-icon .icon {
+  width: 9px;
+  height: 9px;
+}
+
+.password-rules li.is-met {
+  color: var(--ink-2);
+}
+
+.password-rules li.is-met .rule-icon {
+  border-color: var(--lime-strong);
+  background: var(--lime);
+  color: var(--forest);
+}
+
+.field--checkbox {
+  gap: 6px;
+}
+
+.auth-legal a {
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: var(--lime-strong);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.auth-legal a:hover {
+  color: var(--orange);
+}
+
 /* Auth responsive --------------------------------------------------------- */
 @media (max-width: 1180px) {
   .auth-layout {

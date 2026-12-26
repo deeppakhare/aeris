@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create your free Aeris demo account and bring live weather, air quality, world clocks and precious-metal rates into one calm dashboard.">
+  <meta name="theme-color" content="#f4f1e8">
+  <title>Create account — Aeris</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body class="auth-page" data-page="signup">
+  <a class="skip-link" href="#auth-main">Skip to content</a>
+
+  <div class="auth-layout">
+    <!-- Brand showcase ------------------------------------------------- -->
+    <aside class="auth-showcase" aria-label="About Aeris">
+      <div class="auth-showcase-inner">
+        <div class="showcase-top">
+          <a class="brand" href="index.html" aria-label="Aeris home">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <rect width="40" height="40" rx="12" fill="#0E2A23"/>
+              <circle cx="27.5" cy="12.5" r="4.5" fill="#C8F169"/>
+              <path d="M8 25c3.2-2.6 6.2-2.6 9.4 0s6.2 2.6 9.4 0 5-2 7.2-.9" fill="none" stroke="#F4F1E8" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M8 31c3.2-2.6 6.2-2.6 9.4 0s6.2 2.6 9.4 0" fill="none" stroke="#C8F169" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-word">Aeris<span>.</span></span>
+          </a>
+          <a class="showcase-back" href="index.html">
+            <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            Back to home
+          </a>
+        </div>
+
+        <div class="showcase-copy">
+          <span class="eyebrow eyebrow--lime">Join Aeris</span>
+          <h1 class="showcase-title">Calmer mornings start <em>with one account.</em></h1>
+          <p class="showcase-lead">Create a free demo account and make Aeris yours — save your city, switch units and keep weather, air and markets in one tab.</p>
+          <ul class="showcase-list">
+            <li>
+              <span class="showcase-check" aria-hidden="true">
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+              </span>
+              <div>
+                <strong>One view for weather, air &amp; markets</strong>
+                <span>Search any city and switch between °C and °F instantly.</span>
+              </div>
+            </li>
+            <li>
+              <span class="showcase-check" aria-hidden="true">
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+              </span>
+              <div>
+                <strong>A dashboard that remembers you</strong>
+                <span>Your name, city and unit preference stay in this browser.</span>
+              </div>
+            </li>
+            <li>
+              <span class="showcase-check" aria-hidden="true">
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+              </span>
+              <div>
+                <strong>No keys, no setup, no noise</strong>
+                <span>Open data sources power every live widget out of the box.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="showcase-foot">
+          <div class="showcase-clock">
+            <span class="showcase-clock-label"><span class="live-dot live-dot--lime" aria-hidden="true"></span> Your local time</span>
+            <strong data-local-time>00:00:00</strong>
+            <span data-local-date data-date-format="short">—</span>
+          </div>
+          <span class="showcase-copyline">&copy; 2026 Aeris Labs</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Sign-up form ---------------------------------------------------- -->
+    <main class="auth-main" id="auth-main">
+      <div class="auth-topbar">
+        <a class="brand auth-mobile-brand" href="index.html" aria-label="Aeris home">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="#0E2A23"/>
+            <circle cx="27.5" cy="12.5" r="4.5" fill="#C8F169"/>
+            <path d="M8 25c3.2-2.6 6.2-2.6 9.4 0s6.2 2.6 9.4 0 5-2 7.2-.9" fill="none" stroke="#F4F1E8" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M8 31c3.2-2.6 6.2-2.6 9.4 0s6.2 2.6 9.4 0" fill="none" stroke="#C8F169" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-word">Aeris<span>.</span></span>
+        </a>
+        <p class="auth-switch">Already a member? <a href="login.html">Sign in <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </div>
+
+      <div class="auth-card-wrap">
+        <div class="auth-card">
+          <span class="eyebrow eyebrow--plain">Create account</span>
+          <h2 class="auth-title">Make Aeris yours.</h2>
+          <p class="auth-subtitle">A few quick details and your live overview is ready.</p>
+
+          <form class="auth-form" id="signupForm" novalidate>
+            <div class="field">
+              <label for="signupName">Full name</label>
+              <div class="input-wrap input-wrap--icon">
+                <span class="input-icon" aria-hidden="true">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+                </span>
+                <input id="signupName" name="name" type="text" autocomplete="name" placeholder="e.g. Pawan Kumar" aria-describedby="signupNameError" required>
+              </div>
+              <p class="field-error" id="signupNameError" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="signupEmail">Email address</label>
+              <div class="input-wrap input-wrap--icon">
+                <span class="input-icon" aria-hidden="true">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+                </span>
+                <input id="signupEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" aria-describedby="signupEmailError" required>
+              </div>
+              <p class="field-error" id="signupEmailError" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <label for="signupPassword">Password</label>
+                <span class="form-hint">At least 8 characters</span>
+              </div>
+              <div class="input-wrap input-wrap--icon input-wrap--password">
+                <span class="input-icon" aria-hidden="true">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10" rx="3"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>
+                </span>
+                <input id="signupPassword" name="password" type="password" autocomplete="new-password" placeholder="Create a password" aria-describedby="signupPasswordError passwordStrength" required>
+                <button class="password-toggle" type="button" data-toggle-password aria-controls="signupPassword" aria-label="Show password" aria-pressed="false">
+                  <svg class="icon icon-eye" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon icon-eye-off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3.2 3.8M6.3 6.9C3.9 8.6 2.5 12 2.5 12S6 18 12 18c1.2 0 2.3-.2 3.3-.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                </button>
+              </div>
+              <p class="field-error" id="signupPasswordError" role="alert" hidden></p>
+              <div class="password-strength" id="passwordStrength" data-score="0" aria-live="polite">
+                <div class="strength-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                <span class="strength-label"><span class="sr-only">Password strength: </span><span id="passwordStrengthLabel">Not set</span></span>
+              </div>
+              <ul class="password-rules" aria-label="Password requirements">
+                <li data-rule="length">
+                  <span class="rule-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+                  8+ characters
+                </li>
+                <li data-rule="case">
+                  <span class="rule-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+                  Upper &amp; lowercase
+                </li>
+                <li data-rule="number">
+                  <span class="rule-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+                  At least one number
+                </li>
+              </ul>
+            </div>
+
+            <div class="field">
+              <label for="signupConfirm">Confirm password</label>
+              <div class="input-wrap input-wrap--icon input-wrap--password">
+                <span class="input-icon" aria-hidden="true">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10" rx="3"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><path d="m9.5 15 1.8 1.8 3.4-3.6"/></svg>
+                </span>
+                <input id="signupConfirm" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Repeat your password" aria-describedby="signupConfirmError" required>
+                <button class="password-toggle" type="button" data-toggle-password aria-controls="signupConfirm" aria-label="Show password" aria-pressed="false">
+                  <svg class="icon icon-eye" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon icon-eye-off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3.2 3.8M6.3 6.9C3.9 8.6 2.5 12 2.5 12S6 18 12 18c1.2 0 2.3-.2 3.3-.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                </button>
+              </div>
+              <p class="field-error" id="signupConfirmError" role="alert" hidden></p>
+            </div>
+
+            <div class="field field--checkbox">
+              <label class="checkbox" for="signupTerms">
+                <input type="checkbox" id="signupTerms" name="terms" aria-describedby="signupTermsError" required>
+                <span class="checkbox-box" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                </span>
+                <span>I agree to the demo Terms &amp; Privacy Policy — this account lives only in my browser.</span>
+              </label>
+              <p class="field-error" id="signupTermsError" role="alert" hidden></p>
+            </div>
+
+            <div class="form-alert" id="signupAlert" role="alert" hidden>
+              <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.2v.2"/></svg>
+              <span></span>
+            </div>
+
+            <button class="btn btn-primary btn-lg btn-block" type="submit" id="signupSubmit">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="btn-label">Create my account</span>
+              <svg class="icon btn-icon-default icon--shift" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+
+          <p class="auth-legal">This is a front-end demo — your details are stored only in this browser and never sent to a server. Just looking around? <a href="home.html">Explore as a guest</a>.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+</body>
+</html>
