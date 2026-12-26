@@ -778,7 +778,7 @@ p {
 
 .site-footer .brand-mark rect,
 .auth-showcase .brand-mark rect {
-  fill: var(--forest-2);
+  fill: rgba(255, 255, 255, 0.11);
 }
 
 .footer-brand p {

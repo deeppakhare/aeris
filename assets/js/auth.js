@@ -1,0 +1,239 @@
+/* ==========================================================================
+   Aeris — Authentication (demo only, browser-side)
+   Sign-in validates against a built-in demo account or accounts created on
+   this device. Nothing is sent to a server.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  const Auth = window.Aeris;
+  if (!Auth) return;
+
+  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const MIN_PASSWORD_LENGTH = 8;
+  const DEMO_ACCOUNT = {
+    name: 'Aarav Mehta',
+    email: 'demo@aeris.app',
+    password: 'Aeris@123'
+  };
+
+  function $(selector, root = document) {
+    return root.querySelector(selector);
+  }
+
+  function getUsers() {
+    const stored = Auth.readStore(localStorage, Auth.STORAGE_KEYS.users);
+    return Array.isArray(stored) ? stored : [];
+  }
+
+  function saveUsers(users) {
+    return Auth.writeStore(localStorage, Auth.STORAGE_KEYS.users, users);
+  }
+
+  /* Field-level validation helpers ---------------------------------------- */
+  function setFieldError(input, message) {
+    const field = input.closest('.field');
+    if (!field) return;
+    field.classList.add('is-invalid');
+    input.setAttribute('aria-invalid', 'true');
+    const error = field.querySelector('.field-error');
+    if (!error) return;
+    error.innerHTML = `${Auth.icon('alert', 14)}<span></span>`;
+    error.querySelector('span').textContent = message;
+    error.hidden = false;
+  }
+
+  function clearFieldError(input) {
+    const field = input.closest('.field');
+    if (!field) return;
+    field.classList.remove('is-invalid');
+    input.removeAttribute('aria-invalid');
+    const error = field.querySelector('.field-error');
+    if (error) {
+      error.hidden = true;
+      error.textContent = '';
+    }
+  }
+
+  function clearFormErrors(form) {
+    form.querySelectorAll('.field.is-invalid').forEach((field) => field.classList.remove('is-invalid'));
+    form.querySelectorAll('[aria-invalid="true"]').forEach((input) => input.removeAttribute('aria-invalid'));
+    form.querySelectorAll('.field-error').forEach((error) => {
+      error.hidden = true;
+      error.textContent = '';
+    });
+  }
+
+  function focusFirstInvalid(form) {
+    const invalid = form.querySelector('[aria-invalid="true"]');
+    if (invalid) invalid.focus();
+  }
+
+  function setLoading(button, loading, loadingLabel) {
+    button.classList.toggle('is-loading', loading);
+    button.disabled = loading;
+    button.setAttribute('aria-busy', String(loading));
+    const label = button.querySelector('.btn-label');
+    if (!label) return;
+    if (loading) {
+      button.dataset.idleLabel = label.textContent;
+      if (loadingLabel) label.textContent = loadingLabel;
+    } else if (button.dataset.idleLabel) {
+      label.textContent = button.dataset.idleLabel;
+    }
+  }
+
+  function getNextUrl() {
+    const next = new URLSearchParams(window.location.search).get('next');
+    const allowed = ['home.html', 'contact.html'];
+    return allowed.includes(next) ? next : 'home.html';
+  }
+
+  function initPasswordToggles() {
+    document.querySelectorAll('[data-toggle-password]').forEach((button) => {
+      const target = document.getElementById(button.getAttribute('aria-controls') || '');
+      if (!target) return;
+      button.addEventListener('click', () => {
+        const show = target.type === 'password';
+        target.type = show ? 'text' : 'password';
+        button.setAttribute('aria-pressed', String(show));
+        button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        target.focus({ preventScroll: true });
+      });
+    });
+  }
+
+  /* Sign in ---------------------------------------------------------------- */
+  function initLogin() {
+    const form = $('#loginForm');
+    if (!form) return;
+
+    const email = $('#loginEmail');
+    const password = $('#loginPassword');
+    const remember = $('#rememberMe');
+    const submit = $('#loginSubmit');
+    const alertBox = $('#loginAlert');
+    const alertText = alertBox ? alertBox.querySelector('span') : null;
+
+    function hideAlert() {
+      if (alertBox) alertBox.hidden = true;
+    }
+
+    function showAlert(message) {
+      if (!alertBox || !alertText) return;
+      alertText.textContent = message;
+      alertBox.hidden = false;
+    }
+
+    function validateEmail() {
+      const value = email.value.trim();
+      if (!value) {
+        setFieldError(email, 'Enter your email address.');
+        return false;
+      }
+      if (!EMAIL_PATTERN.test(value)) {
+        setFieldError(email, 'That email doesn’t look right. Try name@example.com.');
+        return false;
+      }
+      clearFieldError(email);
+      return true;
+    }
+
+    function validatePassword() {
+      const value = password.value;
+      if (!value) {
+        setFieldError(password, 'Enter your password.');
+        return false;
+      }
+      if (value.length < MIN_PASSWORD_LENGTH) {
+        setFieldError(password, `Password must be at least ${MIN_PASSWORD_LENGTH} characters.`);
+        return false;
+      }
+      clearFieldError(password);
+      return true;
+    }
+
+    /* If a session already exists, offer a shortcut without blocking a switch. */
+    const existing = Auth.getSession();
+    const signedInNote = $('#alreadySignedIn');
+    if (existing && signedInNote) {
+      const nameEl = $('#signedInName', signedInNote);
+      if (nameEl) nameEl.textContent = existing.name;
+      signedInNote.hidden = false;
+    }
+
+    const fillDemo = $('#fillDemo');
+    if (fillDemo) {
+      fillDemo.addEventListener('click', () => {
+        clearFormErrors(form);
+        hideAlert();
+        email.value = DEMO_ACCOUNT.email;
+        password.value = DEMO_ACCOUNT.password;
+        submit.focus();
+        Auth.toast('Demo credentials filled — press “Sign in to Aeris”.', 'info', 3600);
+      });
+    }
+
+    const forgot = $('#forgotPassword');
+    if (forgot) {
+      forgot.addEventListener('click', () => {
+        Auth.toast('Password reset isn’t connected in this demo. Use the demo account or create a new one.', 'info', 5200);
+      });
+    }
+
+    [email, password].forEach((input) => {
+      input.addEventListener('input', () => {
+        clearFieldError(input);
+        hideAlert();
+      });
+    });
+
+    email.addEventListener('blur', () => {
+      if (email.value.trim()) validateEmail();
+    });
+    password.addEventListener('blur', () => {
+      if (password.value) validatePassword();
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const emailOk = validateEmail();
+      const passwordOk = validatePassword();
+      if (!emailOk || !passwordOk) {
+        focusFirstInvalid(form);
+        return;
+      }
+
+      hideAlert();
+      setLoading(submit, true, 'Signing you in…');
+
+      window.setTimeout(() => {
+        const normalizedEmail = email.value.trim().toLowerCase();
+        const candidates = [
+          { name: DEMO_ACCOUNT.name, email: DEMO_ACCOUNT.email, password: DEMO_ACCOUNT.password },
+          ...getUsers()
+        ];
+        const account = candidates.find(
+          (candidate) =>
+            String(candidate.email || '').toLowerCase() === normalizedEmail && candidate.password === password.value
+        );
+
+        if (!account) {
+          setLoading(submit, false);
+          showAlert('We couldn’t match those details. Check your email and password, or use the demo account above.');
+          password.focus();
+          password.select();
+          return;
+        }
+
+        Auth.login({ name: account.name, email: account.email }, remember.checked);
+        Auth.flash(`Welcome back, ${Auth.firstName(account.name)}. Your live overview is ready.`, 'success');
+        window.location.href = getNextUrl();
+      }, 520);
+    });
+  }
+
+  /* Initialise ------------------------------------------------------------- */
+  initPasswordToggles();
+  if (document.body.dataset.page === 'login') initLogin();
+})();
