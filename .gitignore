@@ -1,0 +1,11 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+.idea/
+.vscode/
+
+# Dependencies & tooling (none required for this static build)
+node_modules/
+npm-debug.log*
