@@ -1231,6 +1231,370 @@
   border-radius: 18px;
 }
 
+/* Precious metals --------------------------------------------------------- */
+.metals {
+  margin-top: clamp(30px, 4vw, 48px);
+}
+
+.metals-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 40px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(18px, 2.2vw, 24px);
+}
+
+.metals-head .eyebrow {
+  margin-bottom: 10px;
+}
+
+.metals-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  font-weight: 400;
+  letter-spacing: -0.024em;
+  line-height: 1;
+}
+
+.metals-title em {
+  color: var(--orange);
+  font-style: italic;
+}
+
+.metals-lead {
+  max-width: 460px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.metals-lead strong {
+  color: var(--ink-2);
+  font-weight: 800;
+}
+
+.metals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 20px);
+}
+
+.metals-grid > .panel-state {
+  grid-column: 1 / -1;
+  min-height: 260px;
+  border: 1px solid var(--line);
+  border-radius: clamp(24px, 2.3vw, 30px);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.metal-card {
+  --metal-accent: #f0bd5f;
+  --metal-glow: rgba(233, 173, 60, 0.34);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(20px, 2.3vw, 30px);
+  overflow: hidden;
+  border-radius: clamp(24px, 2.3vw, 30px);
+  background: radial-gradient(circle at 92% 0%, var(--metal-glow), transparent 46%),
+    linear-gradient(150deg, #2a1d09 0%, #3a2910 55%, #1f1507 100%);
+  color: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.metal-card::after {
+  content: "";
+  position: absolute;
+  top: -110px;
+  right: -80px;
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
+  box-shadow: 0 0 0 30px rgba(255, 255, 255, 0.025), 0 0 0 64px rgba(255, 255, 255, 0.015);
+  pointer-events: none;
+}
+
+.metal-card--silver {
+  --metal-accent: #d3dde4;
+  --metal-glow: rgba(190, 208, 220, 0.26);
+  background: radial-gradient(circle at 92% 0%, var(--metal-glow), transparent 46%),
+    linear-gradient(150deg, #161f25 0%, #24323c 55%, #131a1f 100%);
+}
+
+.metal-head,
+.metal-quote,
+.metal-stats,
+.metal-note {
+  position: relative;
+  z-index: 1;
+}
+
+.metal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.metal-id {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.metal-emblem {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--metal-accent);
+}
+
+.metal-emblem svg {
+  width: 28px;
+  height: 28px;
+}
+
+.metal-name {
+  min-width: 0;
+}
+
+.metal-name h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.metal-symbol {
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-pill);
+  color: var(--metal-accent);
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+}
+
+.metal-name p {
+  margin-top: 6px;
+  color: rgba(255, 253, 248, 0.54);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.metal-tag {
+  flex: none;
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 253, 248, 0.7);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.metal-quote {
+  margin-top: clamp(20px, 2.4vw, 28px);
+}
+
+.metal-usd {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: clamp(2.45rem, 4vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.metal-currency {
+  margin-top: 0.14em;
+  color: var(--metal-accent);
+  font-size: 0.5em;
+  letter-spacing: 0;
+}
+
+.metal-per {
+  align-self: flex-end;
+  margin: 0 0 0.22em 6px;
+  color: rgba(255, 253, 248, 0.5);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.metal-inr {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 9px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+  color: var(--metal-accent);
+  font-family: var(--font-mono);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.metal-inr small {
+  color: rgba(255, 253, 248, 0.5);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.metal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.metal-stats > div {
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.metal-stats dt {
+  color: rgba(255, 253, 248, 0.5);
+  font-size: 0.61rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.metal-stats dd {
+  margin-top: 5px;
+  overflow: hidden;
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.metal-note {
+  margin-top: 16px;
+  color: rgba(255, 253, 248, 0.46);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.metal-empty {
+  min-height: 320px;
+  border: 1px dashed var(--line-strong);
+  border-radius: clamp(24px, 2.3vw, 30px);
+  background: var(--surface-2);
+}
+
+.metal-skeleton {
+  gap: 0;
+  background: radial-gradient(circle at 92% 0%, rgba(255, 255, 255, 0.08), transparent 46%),
+    linear-gradient(150deg, #1c2a26 0%, #24362f 55%, #16211e 100%);
+}
+
+.metal-sk-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.metal-sk-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metal-sk-price {
+  height: 54px;
+  margin-top: 26px;
+  border-radius: 18px;
+}
+
+.metal-sk-sub {
+  width: 48%;
+  height: 24px;
+  margin-top: 13px;
+  border-radius: var(--radius-pill);
+}
+
+.metal-sk-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.metal-sk-stats .skeleton {
+  height: 66px;
+  border-radius: 15px;
+}
+
+.metals-foot {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 22px;
+  flex-wrap: wrap;
+  padding: 2px 4px 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.metals-foot-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.metals-foot-item .icon {
+  color: var(--muted-2);
+}
+
 /* Dashboard responsive ---------------------------------------------------- */
 @media (max-width: 1040px) {
   .panel-weather,
@@ -1262,6 +1626,12 @@
   .aqi-pollutants,
   .aqi-sk-tiles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .metals-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1385,6 +1755,49 @@
   .city-search-btn {
     padding: 0 15px;
   }
+
+  .metal-emblem {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+  }
+
+  .metal-emblem svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .metal-name h3 {
+    font-size: 1.65rem;
+  }
+
+  .metal-tag {
+    padding: 5px 9px;
+    font-size: 0.58rem;
+  }
+
+  .metal-stats {
+    gap: 6px;
+    margin-top: 18px;
+  }
+
+  .metal-stats > div {
+    padding: 10px 9px;
+    border-radius: 13px;
+  }
+
+  .metal-stats dt {
+    font-size: 0.56rem;
+    letter-spacing: 0.05em;
+  }
+
+  .metal-stats dd {
+    font-size: 0.84rem;
+  }
+
+  .metal-note {
+    font-size: 0.68rem;
+  }
 }
 
 @media (max-width: 380px) {
@@ -1406,6 +1819,10 @@
 
   .world-clock strong {
     font-size: 0.94rem;
+  }
+
+  .metal-stats dd {
+    font-size: 0.78rem;
   }
 }
 

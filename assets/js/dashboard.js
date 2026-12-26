@@ -1,7 +1,7 @@
 /* ==========================================================================
    Aeris — Home dashboard
-   Live weather, five-day outlook, air quality, city search and unit toggle.
-   Data comes from keyless Open-Meteo APIs through window.AerisApi.
+   Live weather, five-day outlook, air quality, gold & silver rates, city
+   search and unit toggle. Data flows through window.AerisApi.
    ========================================================================== */
 (function () {
   'use strict';
@@ -16,7 +16,8 @@
   const panels = {
     weather: document.getElementById('weatherPanel'),
     aqi: document.getElementById('aqiPanel'),
-    forecast: document.getElementById('forecastPanel')
+    forecast: document.getElementById('forecastPanel'),
+    metals: document.getElementById('metalsPanel')
   };
 
   const form = $('#cityForm');
@@ -36,9 +37,10 @@
     unit: loadUnit(),
     weather: null,
     aqi: null,
-    errors: { weather: '', aqi: '' },
-    syncedAt: { weather: null, aqi: null },
-    pending: { weather: false, aqi: false },
+    markets: null,
+    errors: { weather: '', aqi: '', markets: '' },
+    syncedAt: { weather: null, aqi: null, markets: null },
+    pending: { weather: false, aqi: false, markets: false },
     suggestions: [],
     activeSuggestion: -1
   };
@@ -48,6 +50,7 @@
   let submitSeq = 0;
   let weatherSeq = 0;
   let aqiSeq = 0;
+  let marketsSeq = 0;
 
   /* Persistence & formatting ----------------------------------------------- */
   function loadLocation() {
@@ -188,7 +191,8 @@
       refreshButton.addEventListener('click', () => {
         loadWeather();
         loadAqi();
-        Auth.toast('Checking the latest weather and air quality…', 'info', 2400);
+        loadMarkets();
+        Auth.toast('Checking the latest weather, air quality and markets…', 'info', 2400);
       });
     }
 
@@ -198,6 +202,7 @@
       const kind = retry.dataset.retry;
       if (kind === 'weather') loadWeather();
       if (kind === 'aqi') loadAqi();
+      if (kind === 'markets') loadMarkets();
     });
   }
 
@@ -210,7 +215,7 @@
   });
 
   function updateMeta() {
-    const pending = state.pending.weather || state.pending.aqi;
+    const pending = state.pending.weather || state.pending.aqi || state.pending.markets;
 
     if (refreshButton) {
       refreshButton.classList.toggle('is-loading', pending);
@@ -604,6 +609,181 @@
     }
   }
 
+  /* Gold & silver ---------------------------------------------------------- */
+  const usdNumber = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const METAL_ICONS = {
+    gold: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 11.5h19l3 9h-25l3-9Z"/><path d="M10 20.5v4.5h12v-4.5"/><path d="M11 11.5 12.5 7h7L21 11.5"/><path d="M25.5 4.5v3M24 6h3"/></svg>',
+    silver:
+      '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="6.4"/><path d="M16 12.6v6.8M13.7 14.5h4.6M13.7 17.5h4.6"/><path d="M8.4 8.4 9.8 7"/></svg>'
+  };
+
+  function formatUsd(value) {
+    return `$${usdNumber.format(Number(value))}`;
+  }
+
+  function formatInr(value, decimals = 0) {
+    return `₹${new Intl.NumberFormat('en-IN', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    }).format(Number(value))}`;
+  }
+
+  function metalCardHTML(kind, quote, fx) {
+    const isGold = kind === 'gold';
+    const name = isGold ? 'Gold' : 'Silver';
+    const symbol = isGold ? 'XAU' : 'XAG';
+    const purity = isGold ? '24K · 99.9% fine' : '999 · Fine silver';
+    const perOz = quote && Number.isFinite(Number(quote.price)) ? Number(quote.price) : null;
+    const perGramInr = perOz != null && fx ? (perOz / Api.TROY_OUNCE_GRAMS) * fx : null;
+    const headlineInr = perGramInr == null ? null : isGold ? perGramInr * 10 : perGramInr * 1000;
+    const headlineLabel = isGold ? 'per 10 g · 24K eq.' : 'per kg · 999';
+    const stats = [
+      [isGold ? 'Per 10 grams' : 'Per kilogram', headlineInr == null ? '—' : formatInr(headlineInr, 0)],
+      ['Per gram', perGramInr == null ? '—' : formatInr(perGramInr, isGold ? 0 : 2)],
+      ['USD per ounce', perOz == null ? '—' : formatUsd(perOz)]
+    ];
+
+    return `<article class="metal-card metal-card--${kind}" aria-label="Live ${name.toLowerCase()} spot price">
+      <div class="metal-head">
+        <div class="metal-id">
+          <span class="metal-emblem" aria-hidden="true">${METAL_ICONS[kind]}</span>
+          <div class="metal-name">
+            <h3>${name}<span class="metal-symbol">${symbol}</span></h3>
+            <p>${purity}</p>
+          </div>
+        </div>
+        <span class="metal-tag">Spot · USD</span>
+      </div>
+
+      <div class="metal-quote">
+        <p class="metal-usd">
+          <span class="metal-currency">$</span>${perOz == null ? '—' : usdNumber.format(perOz)}<span class="metal-per">/ troy oz</span>
+        </p>
+        <p class="metal-inr">
+          <span>${headlineInr == null ? '—' : formatInr(headlineInr, 0)}</span>
+          <small>${headlineLabel}</small>
+        </p>
+      </div>
+
+      <dl class="metal-stats">
+        ${stats.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}
+      </dl>
+
+      <p class="metal-note">${
+        fx
+          ? `Converted at $1 = ₹${fx.toFixed(3)} · ${isGold ? '24K equivalent' : '999 equivalent'} from the spot ounce price.`
+          : 'INR conversion is unavailable right now — showing USD spot only.'
+      }</p>
+    </article>`;
+  }
+
+  function metalEmptyHTML(kind) {
+    const name = kind === 'gold' ? 'Gold' : 'Silver';
+    return `<div class="panel-state metal-empty">
+      <span class="panel-state-icon" aria-hidden="true">${Auth.icon('alert', 22)}</span>
+      <h2>${name} spot is unavailable</h2>
+      <p>The live ${name.toLowerCase()} price couldn’t be loaded right now. Please try again in a moment.</p>
+      <button class="btn btn-primary btn-sm" type="button" data-retry="markets">
+        ${Auth.icon('refresh', 16)}Try again
+      </button>
+    </div>`;
+  }
+
+  function metalsSkeletonHTML() {
+    const card = `<div class="metal-card metal-skeleton" aria-hidden="true">
+      <div class="metal-sk-head">
+        <span class="skeleton" style="width: 56px; height: 56px; border-radius: 18px"></span>
+        <div class="metal-sk-lines">
+          <span class="skeleton" style="width: 112px; height: 20px; border-radius: 99px"></span>
+          <span class="skeleton" style="width: 148px; height: 12px; border-radius: 99px"></span>
+        </div>
+      </div>
+      <span class="skeleton metal-sk-price"></span>
+      <span class="skeleton metal-sk-sub"></span>
+      <div class="metal-sk-stats">
+        <span class="skeleton"></span>
+        <span class="skeleton"></span>
+        <span class="skeleton"></span>
+      </div>
+    </div>`;
+    return card + card;
+  }
+
+  function metalsHTML(data) {
+    const fx = data.usdInr;
+    const updated = new Date(data.fetchedAt || Date.now());
+    const updatedText = Number.isNaN(updated.getTime()) ? 'just now' : clockFormatter.format(updated);
+    const cards = [
+      data.gold ? metalCardHTML('gold', data.gold, fx) : metalEmptyHTML('gold'),
+      data.silver ? metalCardHTML('silver', data.silver, fx) : metalEmptyHTML('silver')
+    ].join('');
+
+    return `${cards}
+      <div class="metals-foot">
+        <span class="metals-foot-item">${Auth.icon('refresh', 14)}Refreshed at ${updatedText} · $1 = ${fx ? `₹${fx.toFixed(3)}` : '—'}</span>
+        <span class="metals-foot-item">Sources: Gold-API spot &amp; ExchangeRate-API · Indicative &amp; delayed</span>
+      </div>`;
+  }
+
+  function renderMetals() {
+    const panel = panels.metals;
+    if (!panel) return;
+    const entry = state.markets;
+    const hasData = Boolean(entry && entry.key === currentKey());
+
+    if (!hasData) {
+      panel.innerHTML = state.errors.markets
+        ? errorHTML({
+            title: 'Metal prices are out of reach',
+            message: state.errors.markets,
+            kind: 'markets'
+          })
+        : metalsSkeletonHTML();
+      panel.setAttribute('aria-busy', String(!state.errors.markets));
+      return;
+    }
+
+    panel.innerHTML = metalsHTML(entry.data);
+    panel.setAttribute('aria-busy', 'false');
+  }
+
+  async function loadMarkets() {
+    const location = state.location;
+    const key = locationKey(location);
+    const seq = ++marketsSeq;
+    const hadCurrent = Boolean(state.markets && state.markets.key === key);
+
+    state.pending.markets = true;
+    state.errors.markets = '';
+    if (!hadCurrent) renderMetals();
+    updateMeta();
+
+    try {
+      const data = await Api.getMarkets();
+      if (seq !== marketsSeq) return;
+      state.markets = { key, data };
+      state.errors.markets = '';
+      state.syncedAt.markets = new Date();
+      renderMetals();
+    } catch (error) {
+      if (seq !== marketsSeq) return;
+      if (hadCurrent) {
+        Auth.toast(`Couldn’t refresh metal prices — showing the last reading. ${describeError(error)}`, 'info', 5000);
+      } else {
+        state.markets = null;
+        state.errors.markets = describeError(error);
+        state.syncedAt.markets = null;
+        renderMetals();
+      }
+    } finally {
+      if (seq === marketsSeq) {
+        state.pending.markets = false;
+        updateMeta();
+      }
+    }
+  }
+
   /* City search ------------------------------------------------------------ */
   function setSearching(busy) {
     if (!searchButton) return;
@@ -867,6 +1047,7 @@
     renderWeather();
     renderAqi();
     renderForecast();
+    renderMetals();
   }
 
   function setLocation(location) {
@@ -874,13 +1055,16 @@
     saveLocation(location);
     state.weather = null;
     state.aqi = null;
-    state.errors = { weather: '', aqi: '' };
-    state.syncedAt = { weather: null, aqi: null };
+    state.markets = null;
+    state.errors = { weather: '', aqi: '', markets: '' };
+    state.syncedAt = { weather: null, aqi: null, markets: null };
     weatherSeq += 1;
     aqiSeq += 1;
+    marketsSeq += 1;
     renderAll();
     loadWeather();
     loadAqi();
+    loadMarkets();
     updateMeta();
   }
 
@@ -892,5 +1076,6 @@
   renderAll();
   loadWeather();
   loadAqi();
+  loadMarkets();
   updateMeta();
 })();
