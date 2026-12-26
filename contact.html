@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get in touch with Aeris — send a message, find our demo address and email, or follow along on LinkedIn, Instagram and Twitter.">
+  <meta name="theme-color" content="#f4f1e8">
+  <title>Contact — Aeris</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/contact.css">
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container nav-shell">
+      <a class="brand" href="index.html" aria-label="Aeris home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#0E2A23"/>
+          <circle cx="27.5" cy="12.5" r="4.5" fill="#C8F169"/>
+          <path d="M8 25c3.2-2.6 6.2-2.6 9.4 0s6.2 2.6 9.4 0 5-2 7.2-.9" fill="none" stroke="#F4F1E8" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M8 31c3.2-2.6 6.2-2.6 9.4 0s6.2 2.6 9.4 0" fill="none" stroke="#C8F169" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-word">Aeris<span>.</span></span>
+      </a>
+      <nav class="nav-links" id="primary-nav" aria-label="Primary">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="home.html" data-nav="dashboard">Dashboard</a>
+        <a href="contact.html" data-nav="contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="nav-guest" data-guest-actions>
+          <a class="btn btn-ghost btn-sm" href="login.html">Sign in</a>
+          <a class="btn btn-primary btn-sm" href="signup.html">Get started</a>
+        </div>
+        <div class="nav-user" data-user-actions hidden>
+          <div class="nav-user-chip">
+            <span class="avatar" data-user-initials aria-hidden="true">A</span>
+            <span class="nav-user-name" data-user-name>Member</span>
+          </div>
+          <button class="signout-btn" type="button" data-signout aria-label="Sign out">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 8l4 4-4 4M20 12H9"/></svg>
+            <span>Sign out</span>
+          </button>
+        </div>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation menu">
+          <svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Contact hero ------------------------------------------------------- -->
+    <section class="contact-hero">
+      <div class="container">
+        <div class="contact-hero-grid">
+          <div class="contact-hero-copy">
+            <span class="eyebrow">Contact Aeris</span>
+            <h1 class="contact-title">Say hello to <em>clearer skies.</em></h1>
+            <p class="contact-lead">Questions, ideas or a weather widget that’s acting up? Write to us. Aeris is a front-end demo, so the details on this page are illustrative — but the form really works and keeps your note right here in this browser.</p>
+            <div class="contact-hero-tags">
+              <span class="live-pill"><span class="live-dot"></span>Demo inbox open</span>
+              <span class="live-pill">Replies within 1 business day</span>
+            </div>
+          </div>
+
+          <aside class="contact-hero-card" aria-label="Quick contact">
+            <span class="contact-hero-card-label">Prefer email?</span>
+            <a class="contact-hero-mail" href="mailto:hello@aeris.app">
+              hello@aeris.app
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <p>Tell us which city you’re checking, or which widget you’re writing about — weather, air quality, clocks or metals.</p>
+            <div class="contact-hero-card-foot">
+              <strong data-local-time>00:00:00</strong>
+              <span>Your local time · demo inbox</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact form & details -------------------------------------------- -->
+    <section class="contact-main" aria-label="Send a message or reach us directly">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-form-card">
+            <div class="contact-card-head">
+              <span class="eyebrow eyebrow--plain">Write to us</span>
+              <h2 class="contact-card-title">Send a message.</h2>
+              <p class="contact-card-sub">Fields marked with an asterisk (*) are required. We’ll reply to the email you share.</p>
+            </div>
+
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="c-row">
+                <div class="c-field">
+                  <label for="contactName">Full name <span aria-hidden="true">*</span></label>
+                  <div class="c-input-wrap c-input-wrap--icon">
+                    <span class="c-input-icon" aria-hidden="true">
+                      <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+                    </span>
+                    <input id="contactName" name="name" type="text" placeholder="e.g. Pawan Kumar" autocomplete="name" aria-describedby="contactNameError" required>
+                  </div>
+                  <p class="c-error" id="contactNameError" role="alert" hidden></p>
+                </div>
+
+                <div class="c-field">
+                  <label for="contactEmail">Email address <span aria-hidden="true">*</span></label>
+                  <div class="c-input-wrap c-input-wrap--icon">
+                    <span class="c-input-icon" aria-hidden="true">
+                      <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+                    </span>
+                    <input id="contactEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" aria-describedby="contactEmailError" required>
+                  </div>
+                  <p class="c-error" id="contactEmailError" role="alert" hidden></p>
+                </div>
+              </div>
+
+              <div class="c-field">
+                <label for="contactSubject">What’s this about? <span aria-hidden="true">*</span></label>
+                <div class="c-input-wrap c-input-wrap--select">
+                  <select id="contactSubject" name="subject" aria-describedby="contactSubjectError" required>
+                    <option value="" selected disabled>Choose a topic</option>
+                    <option value="general">General question</option>
+                    <option value="feedback">Feedback &amp; ideas</option>
+                    <option value="partnership">Partnership</option>
+                    <option value="bug">Report a bug</option>
+                  </select>
+                  <span class="c-select-arrow" aria-hidden="true">
+                    <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </span>
+                </div>
+                <p class="c-error" id="contactSubjectError" role="alert" hidden></p>
+              </div>
+
+              <div class="c-field">
+                <div class="c-label-row">
+                  <label for="contactMessage">Message <span aria-hidden="true">*</span></label>
+                  <span class="c-counter" id="contactCounter">0 / 1000</span>
+                </div>
+                <div class="c-input-wrap c-input-wrap--textarea">
+                  <textarea id="contactMessage" name="message" rows="5" maxlength="1000" placeholder="Tell us what’s on your mind…" aria-describedby="contactMessageHint contactMessageError" required></textarea>
+                </div>
+                <p class="c-hint" id="contactMessageHint">A little context helps — at least 10 characters.</p>
+                <p class="c-error" id="contactMessageError" role="alert" hidden></p>
+              </div>
+
+              <div class="c-alert" id="contactAlert" role="alert" hidden>
+                <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.2v.2"/></svg>
+                <span></span>
+              </div>
+
+              <div class="contact-form-foot">
+                <button class="btn btn-primary btn-lg" type="submit" id="contactSubmit">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <span class="btn-label">Send message</span>
+                  <svg class="icon btn-icon-default icon--shift" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 3-9.5 18-2.3-7.2L2 11.5 21 3Z"/><path d="M9.2 13.8 21 3"/></svg>
+                </button>
+                <p class="contact-form-note">Demo only — your message is saved in this browser’s local storage and never sent to a server.</p>
+              </div>
+            </form>
+
+            <div class="contact-success" id="contactSuccess" role="status" hidden>
+              <span class="contact-success-icon" aria-hidden="true">
+                <svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.6 2.6 5-5.4"/></svg>
+              </span>
+              <span class="eyebrow eyebrow--plain">Message received</span>
+              <h3 class="contact-success-title" id="contactSuccessTitle" tabindex="-1">Thanks, we’ve got it.</h3>
+              <p id="contactSuccessText">Your note was saved on this device.</p>
+              <div class="contact-success-ref">
+                <span>Reference</span>
+                <code id="contactSuccessRef">AER-000000</code>
+              </div>
+              <div class="contact-success-actions">
+                <button class="btn btn-primary" type="button" id="contactAgain">Send another message</button>
+                <a class="btn btn-secondary" href="home.html">Explore the dashboard</a>
+              </div>
+            </div>
+          </div>
+          <aside class="contact-side" aria-label="Contact details and social links">
+            <div class="contact-info-card">
+              <span class="eyebrow eyebrow--plain">Direct lines</span>
+              <h2 class="contact-side-title">Reach us directly.</h2>
+              <ul class="contact-detail-list">
+                <li class="contact-detail">
+                  <span class="contact-detail-icon" aria-hidden="true">
+                    <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10.4c0 5.2-8 11.6-8 11.6S4 15.6 4 10.4a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10.2" r="2.8"/></svg>
+                  </span>
+                  <div class="contact-detail-body">
+                    <span class="contact-detail-label">Demo studio address</span>
+                    <address class="contact-address">
+                      Aeris Labs (Demo)<br>
+                      4th Floor, Sunrise Works<br>
+                      21 MG Road, Bengaluru<br>
+                      Karnataka 560001, India
+                    </address>
+                    <span class="contact-demo-tag">Sample address — not a real office</span>
+                  </div>
+                </li>
+
+                <li class="contact-detail">
+                  <span class="contact-detail-icon" aria-hidden="true">
+                    <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+                  </span>
+                  <div class="contact-detail-body">
+                    <span class="contact-detail-label">Demo email</span>
+                    <div class="contact-email-row">
+                      <a class="contact-email" href="mailto:hello@aeris.app">hello@aeris.app</a>
+                      <button class="contact-copy" type="button" id="copyEmail" data-email="hello@aeris.app" aria-label="Copy demo email address">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                        <span>Copy</span>
+                      </button>
+                    </div>
+                    <span class="contact-detail-note">Illustrative inbox for this front-end demo.</span>
+                  </div>
+                </li>
+
+                <li class="contact-detail">
+                  <span class="contact-detail-icon" aria-hidden="true">
+                    <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+                  </span>
+                  <div class="contact-detail-body">
+                    <span class="contact-detail-label">Demo hours</span>
+                    <p class="contact-hours">Mon–Fri · 9:00–18:00 IST</p>
+                    <span class="contact-detail-note">We usually reply within one business day.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="contact-social-card">
+              <div class="contact-social-head">
+                <div>
+                  <span class="eyebrow eyebrow--plain">Social</span>
+                  <h2 class="contact-side-title">Follow the sky.</h2>
+                </div>
+                <span class="live-pill"><span class="live-dot live-dot--warm"></span>Demo links</span>
+              </div>
+              <div class="contact-socials" data-contact-socials></div>
+              <p class="contact-social-note">Each button opens the platform homepage in a new tab — swap in your real profiles when you make Aeris your own.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ ---------------------------------------------------------------- -->
+    <section class="contact-faq" aria-labelledby="faqTitle">
+      <div class="container">
+        <div class="contact-faq-grid">
+          <div class="contact-faq-intro">
+            <span class="eyebrow">Good to know</span>
+            <h2 class="contact-faq-title" id="faqTitle">Questions, <em>answered.</em></h2>
+            <p>Everything you might wonder about this demo before hitting send.</p>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>
+                <span>Is Aeris a real product or a front-end demo?</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p>Aeris is a polished front-end demo: multi-page HTML, modern CSS and vanilla JavaScript with no backend or build step. Every live widget uses public, keyless APIs, while accounts, messages and preferences stay in your browser’s local storage.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Where does the live data come from?</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p>Open-Meteo supplies weather forecasts, air quality and city search. Gold-API supplies gold (XAU) and silver (XAG) spot prices in USD per troy ounce, and ExchangeRate-API supplies the USD → INR rate. Figures are indicative and delayed, and nothing here is investment advice.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Is my account or password sent anywhere?</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p>No. Sign-in and sign-up are demo-only and save everything in this browser. Use the demo account or make a throwaway account — please don’t reuse a real password.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Why do some numbers look unavailable sometimes?</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p>Live sources occasionally rate-limit or drop a request. Each dashboard panel loads independently and offers its own retry button, so a hiccup in one widget never blanks the rest of the page.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Can I run Aeris locally?</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p>Yes. Serve the <code>Frontend</code> folder with any static server — for example <code>python -m http.server 5500</code> — then open <code>http://localhost:5500</code>. Full setup notes live in the project README.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer></footer>
+
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/contact.js" defer></script>
+</body>
+</html>
