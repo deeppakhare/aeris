@@ -1239,3 +1239,75 @@ p {
     transform: none;
   }
 }
+
+/* Print ------------------------------------------------------------------- */
+@media print {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  /* Flatten colour, shadows and overlays so pages stay legible on paper. */
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  a,
+  li,
+  span,
+  strong,
+  em,
+  small,
+  label,
+  dt,
+  dd,
+  summary,
+  button,
+  input,
+  textarea,
+  code,
+  kbd {
+    color: #111 !important;
+  }
+
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .toast-region,
+  .password-toggle {
+    display: none !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  .container,
+  .container--narrow {
+    width: 100%;
+    max-width: none;
+    padding-inline: 16px;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.82em;
+    font-weight: 500;
+    word-break: break-all;
+  }
+}
