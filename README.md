@@ -96,6 +96,7 @@ aeris/
 ├── home.html           Live dashboard
 ├── contact.html        Contact & FAQ
 ├── 404.html            Not-found page
+├── .editorconfig       Shared editor rules (UTF-8, LF, 2-space indent)
 ├── favicon.svg
 ├── README.md
 └── assets/
@@ -132,8 +133,19 @@ Scripts are always loaded with `defer`, `app.js` first, then `api.js` (where liv
 
 - **Type:** Instrument Serif for display headlines, Manrope for UI text, JetBrains Mono for numbers, clocks and tickers.
 - **Components:** pill buttons, live-status pills, skeletons, toasts, form fields, cards and the auto-generated footer live in `base.css`; page styles compose them.
-- **Accessibility:** skip link, semantic landmarks, `aria-current` navigation, labelled icon buttons, `aria-busy` on loading panels, `role="alert"` on errors, keyboard-navigable city search (`ArrowUp` / `ArrowDown` / `Enter` / `Escape`), visible focus rings and `prefers-reduced-motion` support.
+- **Accessibility:** skip link, semantic landmarks, `aria-current` navigation, labelled icon buttons, `aria-busy` on loading panels, `role="alert"` on errors, keyboard-navigable city search (`ArrowUp` / `ArrowDown` / `Enter` / `Escape`), visible focus rings and `prefers-reduced-motion` support. Password fields on sign-in and sign-up show a live **Caps Lock is on** hint while typing.
 - **Responsive:** tuned breakpoints at 1040px, 760px, 700px, 600px and 560px; the forecast becomes a horizontal scroll-snap row on phones and there is no horizontal overflow at 320px.
+- **Print-friendly:** a dedicated `@media print` stylesheet hides the header, footer, toasts and skip link, flattens colours and shadows to black on white, and appends the URL after external links.
+
+### Keyboard & print quick reference
+
+| Action | Where | Shortcut / behaviour |
+| --- | --- | --- |
+| Focus city search | Live dashboard | `/` (when not already typing in a field) |
+| Move through city suggestions | Live dashboard search | `ArrowUp` / `ArrowDown` |
+| Choose a suggestion | Live dashboard search | `Enter` |
+| Dismiss suggestions | Live dashboard search | `Escape` |
+| Print any page | Site-wide | Use the browser's Print command; chrome and controls are hidden and content prints cleanly on white |
 
 ---
 
