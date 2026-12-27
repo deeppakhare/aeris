@@ -103,6 +103,31 @@
     });
   }
 
+  function initCapsLockHints() {
+    document.querySelectorAll('input[type="password"]').forEach((input) => {
+      const wrap = input.closest('.input-wrap');
+      if (!wrap) return;
+
+      const hint = document.createElement('p');
+      hint.className = 'caps-hint';
+      hint.setAttribute('role', 'status');
+      hint.textContent = 'Caps Lock is on — passwords are case-sensitive.';
+      hint.hidden = true;
+      wrap.insertAdjacentElement('afterend', hint);
+
+      const update = (event) => {
+        if (typeof event.getModifierState !== 'function') return;
+        hint.hidden = !event.getModifierState('CapsLock');
+      };
+
+      input.addEventListener('keydown', update);
+      input.addEventListener('keyup', update);
+      input.addEventListener('blur', () => {
+        hint.hidden = true;
+      });
+    });
+  }
+
   /* Sign in ---------------------------------------------------------------- */
   function initLogin() {
     const form = $('#loginForm');
@@ -458,6 +483,7 @@
 
   /* Initialise ------------------------------------------------------------- */
   initPasswordToggles();
+  initCapsLockHints();
   const page = document.body.dataset.page;
   if (page === 'login') initLogin();
   if (page === 'signup') initSignup();

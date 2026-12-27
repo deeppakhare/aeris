@@ -569,6 +569,25 @@
   line-height: 1.4;
 }
 
+.caps-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #8a4a12;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.caps-hint::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
 .checkbox {
   position: relative;
   display: inline-flex;
