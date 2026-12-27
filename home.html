@@ -88,7 +88,10 @@
             <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
           </span>
           <label class="sr-only" for="cityInput">Search for a city</label>
-          <input class="city-input" id="cityInput" name="city" type="text" placeholder="Search any city — Mumbai, London, Tokyo…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="citySuggestions" aria-autocomplete="list" aria-haspopup="listbox">
+          <div class="city-field">
+            <input class="city-input" id="cityInput" name="city" type="text" placeholder="Search any city — Mumbai, London, Tokyo…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="citySuggestions" aria-autocomplete="list" aria-haspopup="listbox" aria-keyshortcuts="/">
+            <kbd class="city-kbd" aria-hidden="true">/</kbd>
+          </div>
           <button class="btn btn-primary btn-sm city-search-btn" id="citySearchBtn" type="submit">
             <span class="spinner" aria-hidden="true"></span>
             <span class="btn-label">Search</span>

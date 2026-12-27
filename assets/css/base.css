@@ -894,6 +894,35 @@ p {
   background: var(--lime);
 }
 
+.footer-source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: rgba(255, 253, 248, 0.74);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(200, 241, 105, 0.5);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.footer-source-link:hover {
+  color: var(--lime);
+  text-decoration-color: var(--lime);
+}
+
+.footer-source-link .icon {
+  transition: transform 0.25s var(--ease);
+}
+
+.footer-source-link:hover .icon {
+  transform: translate(2px, -2px);
+}
+
+.footer-top-link:hover .icon {
+  transform: translateY(-2px);
+}
+
 .social-row {
   display: flex;
   align-items: center;

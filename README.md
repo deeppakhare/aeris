@@ -3,7 +3,9 @@
 > **Weather outside, wealth in motion.**
 > Live weather, air quality, world clocks and precious-metal rates in one calm, editorial dashboard.
 
-Aeris is a polished, responsive, multi-page frontend built with semantic HTML, modern CSS and dependency-free vanilla JavaScript. There is no framework, no bundler and no API key to configure — open a static server in `Frontend/` and everything runs in the browser. Accounts, preferences and messages are demo-only and stay in `localStorage` / `sessionStorage`.
+Aeris is a polished, responsive, multi-page frontend built with semantic HTML, modern CSS and dependency-free vanilla JavaScript. There is no framework, no bundler and no API key to configure — serve the repository root with any static server and everything runs in the browser. Accounts, preferences and messages are demo-only and stay in `localStorage` / `sessionStorage`.
+
+**Repository:** [github.com/deeppakhare/aeris](https://github.com/deeppakhare/aeris)
 
 ---
 
@@ -71,22 +73,23 @@ Each dashboard module loads independently: weather + forecast, air quality and m
 
 ## Run it locally
 
-No install or build step is required. Serve the `Frontend` folder over HTTP (opening the HTML files directly with `file://` also works, but a local server is closer to production):
+No install or build step is required. Clone the repository and serve the folder over HTTP:
 
 ```bash
-cd Frontend
+git clone https://github.com/deeppakhare/aeris.git
+cd aeris
 python -m http.server 5500
 # then open http://localhost:5500
 ```
 
-Any static server works — for example `npx serve .` or the VS Code Live Server extension. An internet connection is needed for Google Fonts and the live APIs.
+Any static server works — for example `npx serve .` or the VS Code Live Server extension — or download the ZIP from GitHub and serve the extracted folder. Opening the HTML files directly with `file://` mostly works too, but a local server is closer to production. An internet connection is needed for Google Fonts and the live APIs.
 
 ---
 
 ## Project structure
 
 ```text
-Frontend/
+aeris/
 ├── index.html          Landing page
 ├── login.html          Sign in
 ├── signup.html         Sign up

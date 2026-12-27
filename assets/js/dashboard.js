@@ -998,6 +998,21 @@
     });
   }
 
+  /* Keyboard shortcuts ----------------------------------------------------- */
+  function bindShortcuts() {
+    if (!input) return;
+    document.addEventListener('keydown', (event) => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key !== '/') return;
+      const target = event.target;
+      const tag = target && target.tagName ? target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (target && target.isContentEditable)) return;
+      event.preventDefault();
+      input.focus();
+      input.select();
+    });
+  }
+
   /* Geolocation ------------------------------------------------------------ */
   function bindGeolocation() {
     if (!geoButton) return;
@@ -1072,6 +1087,7 @@
   syncUnitButtons();
   bindControls();
   bindSearch();
+  bindShortcuts();
   bindGeolocation();
   renderAll();
   loadWeather();

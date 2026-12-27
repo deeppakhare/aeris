@@ -142,11 +142,45 @@
   transition: color 0.2s ease;
 }
 
+.city-field {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.city-kbd {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  display: grid;
+  place-items: center;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity 0.2s ease;
+}
+
+.city-input:focus ~ .city-kbd,
+.city-input:not(:placeholder-shown) ~ .city-kbd {
+  opacity: 0;
+}
+
 .city-input {
   width: 100%;
   min-width: 0;
   height: 46px;
-  padding: 0 16px 0 43px;
+  padding: 0 42px 0 43px;
   border: 1.5px solid transparent;
   border-radius: 17px;
   outline: none;

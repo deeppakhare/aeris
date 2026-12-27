@@ -21,6 +21,7 @@
   const ICONS = {
     'arrow-right': '<path d="M5 12h14M13 6l6 6-6 6"/>',
     'arrow-up-right': '<path d="M7 17 17 7M8 7h9v9"/>',
+    'arrow-up': '<path d="M12 19V5M6 11l6-6 6 6"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     check: '<path d="m5 12.5 4.2 4.2L19 7"/>',
@@ -343,8 +344,8 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <span>&copy; ${new Date().getFullYear()} Aeris Labs. Crafted as a frontend demo.</span>
-          <span><span class="live-dot" aria-hidden="true"></span>Market data is indicative &amp; delayed</span>
+          <span>&copy; ${new Date().getFullYear()} Aeris Labs. Crafted as a frontend demo. · <a class="footer-source-link" href="https://github.com/deeppakhare/aeris" target="_blank" rel="noopener noreferrer">Source on GitHub${icon('arrow-up-right', 13)}</a></span>
+          <span><span class="live-dot" aria-hidden="true"></span>Market data is indicative &amp; delayed · <a class="footer-source-link footer-top-link" href="#top">Back to top${icon('arrow-up', 13)}</a></span>
         </div>
       </div>`;
   }
