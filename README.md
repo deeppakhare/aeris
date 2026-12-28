@@ -3,9 +3,48 @@
 > **Weather outside, wealth in motion.**
 > Live weather, air quality, world clocks and precious-metal rates in one calm, editorial dashboard.
 
+[![Live demo](https://img.shields.io/badge/live%20demo-aeris--tau--six.vercel.app-0E2A23?style=flat-square&logo=vercel&logoColor=C8F169)](https://aeris-tau-six.vercel.app/contact.html)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Zero dependencies](https://img.shields.io/badge/dependencies-0-0E2A23?style=flat-square)
+
 Aeris is a polished, responsive, multi-page frontend built with semantic HTML, modern CSS and dependency-free vanilla JavaScript. There is no framework, no bundler and no API key to configure — serve the repository root with any static server and everything runs in the browser. Accounts, preferences and messages are demo-only and stay in `localStorage` / `sessionStorage`.
 
+**Live deployment:** [aeris-tau-six.vercel.app/contact.html](https://aeris-tau-six.vercel.app/contact.html)
 **Repository:** [github.com/deeppakhare/aeris](https://github.com/deeppakhare/aeris)
+
+---
+
+## Table of contents
+
+- [Live demo & deployment](#live-demo--deployment)
+- [Pages](#pages)
+- [Demo account](#demo-account)
+- [Tech stack](#tech-stack)
+- [Live data sources](#live-data-sources)
+- [Run it locally](#run-it-locally)
+- [Project structure](#project-structure)
+- [Design system](#design-system)
+- [Browser storage keys](#browser-storage-keys)
+- [Notes & limitations](#notes--limitations)
+- [Credits](#credits)
+
+---
+
+## Live demo & deployment
+
+Aeris is deployed as a static site on **Vercel** — try it live without installing anything:
+
+| Destination | Live link |
+| --- | --- |
+| Contact page | [aeris-tau-six.vercel.app/contact.html](https://aeris-tau-six.vercel.app/contact.html) |
+| Landing page | [aeris-tau-six.vercel.app](https://aeris-tau-six.vercel.app/) |
+| Live dashboard | [aeris-tau-six.vercel.app/home.html](https://aeris-tau-six.vercel.app/home.html) |
+| Sign in | [aeris-tau-six.vercel.app/login.html](https://aeris-tau-six.vercel.app/login.html) |
+| Create account | [aeris-tau-six.vercel.app/signup.html](https://aeris-tau-six.vercel.app/signup.html) |
+
+Because the project is fully static with no build step, the repository root deploys as-is on Vercel and can also be served by any other static host such as GitHub Pages, Netlify or Cloudflare Pages.
 
 ---
 
@@ -36,6 +75,20 @@ The header and footer are rendered from one place (`assets/js/app.js`), so auth 
 - **"Remember me"** on sign-in decides whether the session lives in `localStorage` (persists across browser restarts) or `sessionStorage` (cleared when the tab closes).
 - The dashboard, landing page and contact page are all viewable without an account.
 - This is a front-end demo — never reuse a real password.
+
+---
+
+## Tech stack
+
+| Layer | What Aeris uses |
+| --- | --- |
+| Markup | Semantic HTML5 — landmarks, skip link, labelled controls and ARIA states |
+| Styling | Hand-written modern CSS — custom properties, Grid, Flexbox, `clamp()`, scroll-snap, print and reduced-motion media queries |
+| Behaviour | Dependency-free vanilla JavaScript — small IIFEs, no framework, no bundler and no package step; scripts load with `defer` |
+| Data | Keyless public APIs — Open-Meteo, Gold-API and ExchangeRate-API |
+| Storage | `localStorage` and `sessionStorage` only — no backend, no cookies, no database |
+| Fonts & icons | Google Fonts (Instrument Serif, Manrope, JetBrains Mono) and hand-drawn inline SVG |
+| Hosting | Vercel static deployment |
 
 ---
 
@@ -173,7 +226,18 @@ Clearing site data in your browser resets everything to defaults.
 ## Notes & limitations
 
 - This is a frontend demonstration: there is no backend, database, real authentication or email delivery. Do not use real credentials.
+- Everything runs client-side, including on the live Vercel deployment — demo accounts, sessions, preferences and contact messages stay in that browser on that device and are never uploaded anywhere.
 - Weather, AQI and geocoding come from Open-Meteo; precious-metal and FX figures come from third-party public APIs and may be delayed or temporarily rate-limited.
 - Social links point to the platform home pages and are clearly labelled as demo links — replace them with real profiles when adapting the project.
 - The demo studio address, email and opening hours on the contact page are illustrative.
 - Data and market figures are provided for demonstration only and are **not financial advice**.
+
+---
+
+## Credits
+
+- Weather, air-quality and geocoding data from [Open-Meteo](https://open-meteo.com/).
+- Gold and silver spot prices from [Gold-API](https://gold-api.com/).
+- USD → INR exchange rates from [ExchangeRate-API](https://www.exchangerate-api.com/).
+- Typefaces: [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif), [Manrope](https://fonts.google.com/specimen/Manrope) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) via Google Fonts.
+- Built and maintained by [@deeppakhare](https://github.com/deeppakhare).
