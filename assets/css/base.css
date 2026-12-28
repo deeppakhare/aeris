@@ -194,6 +194,16 @@ p {
   outline-color: var(--lime);
 }
 
+.noscript-banner {
+  padding: 12px var(--gutter);
+  background: var(--forest);
+  color: var(--bg);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .sr-only {
   position: absolute !important;
   width: 1px;
