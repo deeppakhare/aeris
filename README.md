@@ -84,6 +84,10 @@ python -m http.server 5500
 
 Any static server works — for example `npx serve .` or the VS Code Live Server extension — or download the ZIP from GitHub and serve the extracted folder. Opening the HTML files directly with `file://` mostly works too, but a local server is closer to production. An internet connection is needed for Google Fonts and the live APIs.
 
+### Installable web app
+
+`site.webmanifest` gives Aeris an app name, theme colour, standalone display mode and SVG icon. Browsers that support web app installation (Chrome, Edge and others) can pin Aeris as an app from the address bar or share menu; it launches at `home.html`.
+
 ---
 
 ## Project structure
@@ -98,6 +102,7 @@ aeris/
 ├── 404.html            Not-found page
 ├── .editorconfig       Shared editor rules (UTF-8, LF, 2-space indent)
 ├── favicon.svg
+├── site.webmanifest    Web app manifest (name, theme colour, SVG icon)
 ├── README.md
 └── assets/
     ├── css/

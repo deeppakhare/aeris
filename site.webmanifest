@@ -1,0 +1,18 @@
+{
+  "name": "Aeris — Weather, air quality & markets",
+  "short_name": "Aeris",
+  "description": "Live weather, air quality, world clocks and gold & silver spot rates in one calm dashboard.",
+  "start_url": "home.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1e8",
+  "theme_color": "#f4f1e8",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
