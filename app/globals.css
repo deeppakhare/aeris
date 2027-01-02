@@ -1,1 +1,170 @@
 @import "tailwindcss";
+
+/* Self-hosted font variables come from next/font in app/layout.tsx. */
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display:
+    var(--font-instrument-serif), "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-mono:
+    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+
+@theme {
+  /* Colour */
+  --color-bg: #f4f1e8;
+  --color-bg-deep: #ebe6d9;
+  --color-surface: #fffdf8;
+  --color-surface-2: #f9f6ee;
+  --color-ink: #10241e;
+  --color-ink-2: #1b3a31;
+  --color-forest: #0e2a23;
+  --color-forest-2: #163c32;
+  --color-forest-3: #1f4b40;
+  --color-text: #10241e;
+  --color-muted: #5f6f68;
+  --color-muted-2: #89948e;
+  --color-line: #dfd9cb;
+  --color-line-strong: #c9c2b2;
+  --color-lime: #c8f169;
+  --color-lime-soft: #e8f8bd;
+  --color-lime-strong: #a9db3b;
+  --color-gold: #e9ad3c;
+  --color-gold-soft: #fbf0d6;
+  --color-silver: #a9b6c0;
+  --color-silver-soft: #edf1f4;
+  --color-orange: #e36f43;
+  --color-orange-soft: #fbe7dd;
+  --color-sky: #7cc5e2;
+  --color-green: #2f9c65;
+  --color-red: #d64d43;
+  --color-red-soft: #fceae7;
+  --color-yellow: #d99a1f;
+  --color-white: #ffffff;
+
+  /* Radii */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 2px 8px rgba(15, 36, 30, 0.05);
+  --shadow-md: 0 16px 40px -20px rgba(15, 36, 30, 0.28);
+  --shadow-lg: 0 36px 90px -36px rgba(15, 36, 30, 0.42);
+  --shadow-float: 0 24px 56px -24px rgba(15, 36, 30, 0.4);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  /* Legacy aliases kept for CSS modules and gradual migration. */
+  --bg: var(--color-bg);
+  --bg-deep: var(--color-bg-deep);
+  --surface: var(--color-surface);
+  --surface-2: var(--color-surface-2);
+  --ink: var(--color-ink);
+  --ink-2: var(--color-ink-2);
+  --forest: var(--color-forest);
+  --forest-2: var(--color-forest-2);
+  --forest-3: var(--color-forest-3);
+  --text: var(--color-text);
+  --muted: var(--color-muted);
+  --muted-2: var(--color-muted-2);
+  --line: var(--color-line);
+  --line-strong: var(--color-line-strong);
+  --lime: var(--color-lime);
+  --lime-soft: var(--color-lime-soft);
+  --lime-strong: var(--color-lime-strong);
+  --gold: var(--color-gold);
+  --gold-soft: var(--color-gold-soft);
+  --silver: var(--color-silver);
+  --silver-soft: var(--color-silver-soft);
+  --orange: var(--color-orange);
+  --orange-soft: var(--color-orange-soft);
+  --sky: var(--color-sky);
+  --green: var(--color-green);
+  --red: var(--color-red);
+  --red-soft: var(--color-red-soft);
+  --yellow: var(--color-yellow);
+  --white: var(--color-white);
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --container: 1200px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --header-h: 76px;
+  --ease: var(--ease-editorial);
+  --header-bg: rgba(244, 241, 232, 0.86);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 20px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-forest);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+
+  a,
+  button,
+  summary,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-editorial {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+}
