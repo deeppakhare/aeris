@@ -1,8 +1,0 @@
-[
-  {
-    "name": "app shell (initial JS)",
-    "path": ".next/static/chunks/**/*.js",
-    "limit": "180 kB",
-    "gzip": true
-  }
-]

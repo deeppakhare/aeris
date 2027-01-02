@@ -53,15 +53,21 @@ export default function HomePage() {
                   aria-hidden="true"
                 />
                 <p className="text-lime relative font-mono text-[10px] tracking-[0.24em] uppercase">
-                  Next in the lab
+                  Phase 0 · Live in the lab
                 </p>
                 <p className="font-display relative mt-4 text-3xl leading-tight">
                   Atmosphere, wind field, globe &amp; bullion.
                 </p>
                 <p className="text-bg/65 relative mt-4 text-sm leading-relaxed">
-                  Four live-data WebGL prototypes arrive in the next commits, with tiered quality
-                  and motion fallbacks.
+                  Four WebGL prototypes are running in the lab, with tiered quality and motion
+                  fallbacks.
                 </p>
+                <Link
+                  href="/lab"
+                  className="bg-lime text-forest hover:bg-lime-soft relative mt-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-colors"
+                >
+                  Open prototype lab <span aria-hidden="true">→</span>
+                </Link>
               </div>
             </div>
           </div>
